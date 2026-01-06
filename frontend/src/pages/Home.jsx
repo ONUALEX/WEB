@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Star, MapPin, Phone, Clock, Camera, Mail, Facebook, Instagram, Twitter, ChevronRight } from 'lucide-react';
 import { mockData } from '../data/mock';
+import axios from 'axios';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
