@@ -2,10 +2,14 @@ import React, { useEffect, useState } from 'react';
 import { Star, MapPin, Phone, Clock, Camera, Mail, Facebook, Instagram, Twitter, ChevronRight } from 'lucide-react';
 import { mockData } from '../data/mock';
 
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
+
 const Home = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [submitStatus, setSubmitStatus] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     // Scroll reveal animation
@@ -27,24 +31,50 @@ const Home = () => {
     return () => observer.disconnect();
   }, []);
 
-  const handleContactSubmit = (e) => {
+  const handleContactSubmit = async (e) => {
     e.preventDefault();
-    // Mock submission
-    localStorage.setItem('contactSubmission', JSON.stringify({ ...formData, timestamp: new Date().toISOString() }));
-    setSubmitStatus('Thank you! We\'ll get back to you soon.');
-    setFormData({ name: '', email: '', message: '' });
-    setTimeout(() => setSubmitStatus(''), 3000);
+    setIsSubmitting(true);
+    setSubmitStatus('');
+
+    try {
+      const response = await axios.post(`${API}/contact`, formData);
+      if (response.status === 201) {
+        setSubmitStatus('Thank you! We\'ll get back to you soon.');
+        setFormData({ name: '', email: '', message: '' });
+        setTimeout(() => setSubmitStatus(''), 5000);
+      }
+    } catch (error) {
+      console.error('Contact form error:', error);
+      setSubmitStatus('Failed to submit. Please try again or call us directly.');
+      setTimeout(() => setSubmitStatus(''), 5000);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
-  const handleNewsletterSubmit = (e) => {
+  const handleNewsletterSubmit = async (e) => {
     e.preventDefault();
-    // Mock subscription
-    const existingSubscribers = JSON.parse(localStorage.getItem('newsletterSubscribers') || '[]');
-    existingSubscribers.push({ email: newsletterEmail, timestamp: new Date().toISOString() });
-    localStorage.setItem('newsletterSubscribers', JSON.stringify(existingSubscribers));
-    setSubmitStatus('Successfully subscribed to newsletter!');
-    setNewsletterEmail('');
-    setTimeout(() => setSubmitStatus(''), 3000);
+    setIsSubmitting(true);
+    setSubmitStatus('');
+
+    try {
+      const response = await axios.post(`${API}/newsletter/subscribe`, { email: newsletterEmail });
+      if (response.status === 201) {
+        setSubmitStatus('Successfully subscribed to newsletter!');
+        setNewsletterEmail('');
+        setTimeout(() => setSubmitStatus(''), 5000);
+      }
+    } catch (error) {
+      console.error('Newsletter subscription error:', error);
+      if (error.response?.status === 400) {
+        setSubmitStatus('This email is already subscribed!');
+      } else {
+        setSubmitStatus('Failed to subscribe. Please try again.');
+      }
+      setTimeout(() => setSubmitStatus(''), 5000);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
