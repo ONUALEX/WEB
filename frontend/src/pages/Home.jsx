@@ -408,8 +408,8 @@ const Home = () => {
                   className="flex-1 px-4 py-3 rounded-lg border-2 focus:outline-none"
                   style={{ borderColor: 'var(--color-beige)' }}
                 />
-                <button type="submit" className="btn-primary px-6 py-3 whitespace-nowrap">
-                  Subscribe
+                <button type="submit" className="btn-primary px-6 py-3 whitespace-nowrap" disabled={isSubmitting}>
+                  {isSubmitting ? 'Subscribing...' : 'Subscribe'}
                 </button>
               </form>
 
