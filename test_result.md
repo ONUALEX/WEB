@@ -198,12 +198,10 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Contact Form API - POST /api/contact"
     - "Contact Form Frontend Integration"
-    - "Newsletter Subscription API - POST /api/newsletter/subscribe"
     - "Newsletter Subscription Frontend Integration"
   stuck_tasks: []
-  test_all: true
+  test_all: false
   test_priority: "high_first"
 
 agent_communication:
