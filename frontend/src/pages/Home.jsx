@@ -378,8 +378,8 @@ const Home = () => {
                   className="w-full px-4 py-3 rounded-lg border-2 focus:outline-none"
                   style={{ borderColor: 'var(--color-beige)' }}
                 ></textarea>
-                <button type="submit" className="btn-primary w-full py-3 text-base">
-                  Send Message
+                <button type="submit" className="btn-primary w-full py-3 text-base" disabled={isSubmitting}>
+                  {isSubmitting ? 'Sending...' : 'Send Message'}
                 </button>
               </form>
 
